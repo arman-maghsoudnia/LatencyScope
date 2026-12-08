@@ -1,0 +1,40 @@
+# Uplink with the TDD mini-slot format (Appendix E.6): every slot has DL
+# symbols at its start and UL symbols at its end, so every slot can carry the
+# grant and the data. Numerology 2, SR period 1 ms.
+
+direction: uplink
+access: grant-based
+mode: independent
+seed: 1
+
+traffic:
+  type: periodic
+  num_packets: 10000
+  packet_size: 64
+  interval: 101
+
+parameters:
+  slot_format: mini-slot
+  slot_duration: 0.25
+  mini_slot_dl_symbols: 4          # DL symbols 0-3
+  mini_slot_ul_first_symbol: 8     # UL symbols 8-13
+  mini_slot_ul_end_symbol: 14
+  sr_period: 4
+  sr_offset: 1
+  pucch_st_sym: 12
+  pucch_nof_sym: 2
+  pdcch_nof_sym: 1
+  k2: 1
+  in_advance_submission: 2
+  ue_preparation_time_sr_mean: 1.464
+  ue_preparation_time_sr_std: 0.175
+  ue_l2_down_processing_time: 0.3
+  gnb_processing_time_sr: 0.1
+  mac_scheduling_time: 0.1
+  gnb_phy_processing_time: 0.01
+  radio_preparation_time: 0.5
+  gnb_processing_time_l1_up_mean: 0.13
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27
+  initial_grant_size: 512
+  max_bytes_per_ul_slot: 2000      # payload of the UL symbols of one slot

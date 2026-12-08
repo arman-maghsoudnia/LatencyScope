@@ -1,0 +1,29 @@
+# Uplink with grant-free access (Appendix E.4): the UE sends in preconfigured
+# UL slots without an SR or a grant. sr_period and sr_offset give the
+# periodicity and offset of the preconfigured slots.
+
+direction: uplink
+access: grant-free
+mode: independent
+seed: 1
+
+traffic:
+  type: uniform
+  num_packets: 10000
+  packet_size: 64
+  a: 100
+  b: 101
+
+parameters:
+  slot_duration: 0.25
+  dl_ul_tx_period: 4
+  nof_dl_slots: 2
+  no_mixed_slot: true
+  sr_period: 4
+  sr_offset: 3
+  ue_preparation_time_sr_mean: 1.464
+  ue_preparation_time_sr_std: 0.175
+  gnb_processing_time_l1_up_mean: 0.13
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27
+  max_bytes_per_ul_slot: 4100

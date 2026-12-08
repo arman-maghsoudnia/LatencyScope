@@ -1,0 +1,36 @@
+# Uplink in FDD (Appendix E.7): every slot is both a DL and an UL slot.
+# Numerology 0, SR period 2 ms, K2 = 2, a_1 = 3.
+
+direction: uplink
+access: grant-based
+mode: independent
+seed: 1
+
+traffic:
+  type: periodic
+  num_packets: 10000
+  packet_size: 64
+  interval: 101
+
+parameters:
+  duplex: fdd
+  slot_duration: 1.0
+  sr_period: 2
+  sr_offset: 1
+  pucch_st_sym: 13
+  pucch_nof_sym: 1
+  pdcch_nof_sym: 1
+  k2: 2
+  in_advance_submission: 3
+  ue_preparation_time_sr_mean: 1.464
+  ue_preparation_time_sr_std: 0.175
+  ue_l2_down_processing_time: 0.3
+  gnb_processing_time_sr: 0.1
+  mac_scheduling_time: 0.1
+  gnb_phy_processing_time: 0.01
+  radio_preparation_time: 0.5
+  gnb_processing_time_l1_up_mean: 0.13
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27
+  initial_grant_size: 512
+  max_bytes_per_ul_slot: 4100

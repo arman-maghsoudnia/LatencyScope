@@ -1,0 +1,38 @@
+# Four UEs contending for UL resources of one gNB with a round-robin
+# scheduler (Appendix E.8). TDD 7D/3U, numerology 1, SR period 20 ms.
+# Each UE sends large packets roughly every 100 ms.
+
+direction: uplink
+mode: contention
+seed: 1
+
+ues:
+  - traffic: {type: periodic, num_packets: 1000, packet_size: 20000, interval: 101}
+  - traffic: {type: periodic, num_packets: 1000, packet_size: 30000, interval: 100.1}
+  - traffic: {type: periodic, num_packets: 1000, packet_size: 40000, interval: 105}
+  - traffic: {type: periodic, num_packets: 1000, packet_size: 50000, interval: 105}
+    parameters: {ue_preparation_time_sr_std: 0.3}       # per-UE override
+
+parameters:
+  slot_duration: 0.5
+  dl_ul_tx_period: 10
+  nof_dl_slots: 6
+  no_mixed_slot: true
+  sr_period: 40
+  sr_offset: 7
+  pucch_st_sym: 13
+  pucch_nof_sym: 1
+  pdcch_nof_sym: 1
+  k2: 3
+  in_advance_submission: 7
+  ue_preparation_time_sr_mean: 1.464
+  ue_preparation_time_sr_std: 0.175
+  ue_l2_down_processing_time: 0.3
+  gnb_processing_time_sr: 0.1
+  mac_scheduling_time: 0.1
+  gnb_phy_processing_time: 0.01
+  radio_preparation_time: 0.5
+  gnb_processing_time_l1_up_mean: 0.13
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27
+  max_bytes_per_ul_slot: 4100

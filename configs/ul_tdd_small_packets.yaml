@@ -1,0 +1,43 @@
+# Uplink, TDD pattern 3D/1U (2 DL slots, 1 mixed slot, 1 UL slot), numerology 1,
+# SR period 2 ms, K2 = 2, a_1 = 3, 64-byte packets every 101 ms.
+
+direction: uplink          # uplink | downlink
+access: grant-based        # grant-based | grant-free
+mode: independent          # independent | packet-train | contention
+seed: 1
+
+traffic:
+  type: periodic           # periodic | uniform | gaussian | poisson | rayleigh | trace
+  num_packets: 10000
+  packet_size: 64          # bytes
+  interval: 101            # ms
+
+parameters:
+  # Frame structure
+  slot_duration: 0.5       # S (ms) = 1 ms / 2^numerology
+  dl_ul_tx_period: 4       # T, slots per TDD period
+  nof_dl_slots: 2          # d, DL slots; slot d is the mixed slot
+  no_mixed_slot: true      # PUSCH is not scheduled in the mixed slot
+  # Scheduling request and control channels
+  sr_period: 4             # SR_P (slots)
+  sr_offset: 3             # SR_O (slots)
+  pucch_st_sym: 13         # first PUCCH symbol of the SR
+  pucch_nof_sym: 1         # PUCCH symbols
+  pdcch_nof_sym: 1         # PDCCH symbols
+  k2: 2                    # slots between the grant and the PUSCH
+  in_advance_submission: 3 # a_1, slots the MAC schedules ahead
+  # UE (ms)
+  ue_preparation_time_sr_mean: 1.464    # l_1 ~ Normal(mean, std)
+  ue_preparation_time_sr_std: 0.175
+  ue_l2_down_processing_time: 0.3      # l_2
+  # gNB (ms)
+  gnb_processing_time_sr: 0.1          # p_1
+  mac_scheduling_time: 0.1             # p_2
+  gnb_phy_processing_time: 0.01        # p_3
+  radio_preparation_time: 0.5          # r_1
+  gnb_processing_time_l1_up_mean: 0.13 # p_4 = loc + LogNormal(ln(mean), std)
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27
+  # Capacity (bytes)
+  initial_grant_size: 512              # g_I
+  max_bytes_per_ul_slot: 4100          # Bi_UL

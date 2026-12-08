@@ -1,0 +1,40 @@
+# Uplink through a commercial network measured end to end (Section 5): the
+# delay of the core network and the Internet is added as a Gaussian
+# component (Appendix D): TDD 4D/1U, numerology 1, SR period 40 ms, a_1 = 1,
+# wired delay with mean 5.5 ms and standard deviation 0.8 ms.
+
+direction: uplink
+access: grant-based
+mode: independent
+seed: 1
+
+traffic:
+  type: periodic
+  num_packets: 10000
+  packet_size: 64
+  interval: 1000.01   # ms, as in the measurement (Fig. 4): the extra 0.01 ms moves successive packets across the SR period
+
+parameters:
+  slot_duration: 0.5
+  dl_ul_tx_period: 5
+  nof_dl_slots: 3
+  no_mixed_slot: true
+  sr_period: 80
+  sr_offset: 4
+  pucch_st_sym: 0
+  pucch_nof_sym: 1
+  pdcch_nof_sym: 1
+  k2: 1
+  in_advance_submission: 1
+  ue_preparation_time_sr_mean: 1.464
+  ue_preparation_time_sr_std: 0.175
+  ue_l2_down_processing_time: 0.3
+  gnb_processing_time_sr: 0.1
+  mac_scheduling_time: 0.1
+  gnb_phy_processing_time: 0.01
+  radio_preparation_time: 0.2
+  gnb_processing_time_l1_up_mean: 0.13
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27
+  wired_delay_mean: 5.5
+  wired_delay_std: 0.8

@@ -1,0 +1,42 @@
+# Uplink with RLC-layer queuing (Appendix E.3): packets arrive in bursts and
+# share the UE buffer, grants and BSRs. TDD 7D/3U, numerology 1, SR period
+# 20 ms, K2 = 3, a_1 = 7.
+# To replay recorded application traffic, use
+#   traffic: {type: trace, path: my_trace.csv}
+# with a CSV file that has the columns time_ms and size_bytes.
+
+direction: uplink
+access: grant-based
+mode: packet-train
+seed: 1
+
+traffic:
+  type: poisson
+  num_packets: 5000
+  packet_size: 1200
+  rate: 0.2                # packets per ms
+
+parameters:
+  slot_duration: 0.5
+  dl_ul_tx_period: 10
+  nof_dl_slots: 6
+  no_mixed_slot: true
+  sr_period: 40
+  sr_offset: 7
+  pucch_st_sym: 13
+  pucch_nof_sym: 1
+  pdcch_nof_sym: 1
+  k2: 3
+  in_advance_submission: 7
+  ue_preparation_time_sr_mean: 1.464
+  ue_preparation_time_sr_std: 0.175
+  ue_l2_down_processing_time: 0.3
+  gnb_processing_time_sr: 0.1
+  mac_scheduling_time: 0.1
+  gnb_phy_processing_time: 0.01
+  radio_preparation_time: 0.5
+  gnb_processing_time_l1_up_mean: 0.13
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27
+  initial_grant_size: 512
+  max_bytes_per_ul_slot: 4100

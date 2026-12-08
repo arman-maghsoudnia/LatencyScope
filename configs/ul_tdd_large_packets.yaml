@@ -1,0 +1,40 @@
+# Uplink, TDD pattern 7D/3U (6 DL slots, 1 mixed slot, 3 UL slots), numerology 1,
+# SR period 10 ms, K2 = 3, a_1 = 3, 40 KiB packets every 201 ms.
+# Packets larger than the initial grant go through a BSR and are sent over
+# several TDD periods (Appendix E.1).
+
+direction: uplink
+access: grant-based
+mode: independent
+seed: 1
+
+traffic:
+  type: periodic
+  num_packets: 1000
+  packet_size: 40960
+  interval: 201
+
+parameters:
+  slot_duration: 0.5
+  dl_ul_tx_period: 10
+  nof_dl_slots: 6
+  no_mixed_slot: true
+  sr_period: 20
+  sr_offset: 7
+  pucch_st_sym: 13
+  pucch_nof_sym: 1
+  pdcch_nof_sym: 1
+  k2: 3
+  in_advance_submission: 3
+  ue_preparation_time_sr_mean: 1.464
+  ue_preparation_time_sr_std: 0.175
+  ue_l2_down_processing_time: 0.3
+  gnb_processing_time_sr: 0.1
+  mac_scheduling_time: 0.1
+  gnb_phy_processing_time: 0.01
+  radio_preparation_time: 0.5
+  gnb_processing_time_l1_up_mean: 0.13
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27
+  initial_grant_size: 512
+  max_bytes_per_ul_slot: 4100

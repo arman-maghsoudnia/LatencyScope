@@ -1,0 +1,47 @@
+# Learn the UE preparation time l_1 from latency measurements (Section 4.2):
+# for every (mean, std) on the grid, compute the latency distribution of the
+# measured traffic and keep the pair with the smallest Wasserstein distance.
+#
+#   latencyscope fit configs/fit_ue_processing.yaml --measured measured.csv
+#
+# measured.csv has one column, latency_ms, with the measured one-way UL
+# latencies of the traffic described below.
+
+direction: uplink
+access: grant-based
+mode: independent
+seed: 1
+
+traffic:
+  type: periodic
+  num_packets: 10000
+  packet_size: 64
+  interval: 101
+
+fit:
+  grid:
+    ue_preparation_time_sr_mean: {start: 1.0, stop: 3.0, step: 0.05}
+    ue_preparation_time_sr_std: {start: 0.05, stop: 0.6, step: 0.05}
+
+parameters:
+  slot_duration: 0.5
+  dl_ul_tx_period: 4
+  nof_dl_slots: 2
+  no_mixed_slot: true
+  sr_period: 4
+  sr_offset: 3
+  pucch_st_sym: 13
+  pucch_nof_sym: 1
+  pdcch_nof_sym: 1
+  k2: 2
+  in_advance_submission: 3
+  ue_preparation_time_sr_mean: 1.464
+  ue_preparation_time_sr_std: 0.175
+  ue_l2_down_processing_time: 0.3
+  gnb_processing_time_sr: 0.1
+  mac_scheduling_time: 0.1
+  gnb_phy_processing_time: 0.01
+  radio_preparation_time: 0.5
+  gnb_processing_time_l1_up_mean: 0.13
+  gnb_processing_time_l1_up_std: 0.40
+  gnb_processing_time_l1_up_loc: 0.27

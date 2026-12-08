@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "LatencyScope"
+type: software
+authors:
+  - family-names: Maghsoudnia
+    given-names: Arman
+  - family-names: Gong
+    given-names: Aoyu
+  - family-names: Cannatà
+    given-names: Raphael
+  - family-names: Dumitriu
+    given-names: Dan Mihai
+  - family-names: Hassanieh
+    given-names: Haitham
+preferred-citation:
+  type: article
+  title: "LatencyScope: A System-Level Mathematical Framework for 5G RAN Latency"
+  authors:
+    - family-names: Maghsoudnia
+      given-names: Arman
+    - family-names: Gong
+      given-names: Aoyu
+    - family-names: Cannatà
+      given-names: Raphael
+    - family-names: Dumitriu
+      given-names: Dan Mihai
+    - family-names: Hassanieh
+      given-names: Haitham
+  year: 2025
+  identifiers:
+    - type: other
+      value: "arXiv:2511.21277"
+  url: "https://arxiv.org/abs/2511.21277"

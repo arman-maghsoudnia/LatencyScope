@@ -1,0 +1,24 @@
+# Downlink, TDD pattern 3D/1U, numerology 1, a_1 = 3 (Appendix E.5).
+# 300-byte packets every 101 ms. The DL processing times (p_5, l_3) are
+# example values.
+
+direction: downlink
+seed: 1
+
+traffic:
+  type: periodic
+  num_packets: 10000
+  packet_size: 300
+  interval: 101
+
+parameters:
+  slot_duration: 0.5
+  dl_ul_tx_period: 4
+  nof_dl_slots: 2
+  in_advance_submission: 3
+  gnb_processing_time_down_to_l2_mean: 0.31   # p_5 ~ LogNormal(ln(mean), std)
+  gnb_processing_time_down_to_l2_std: 0.35
+  ue_l1_up_processing_time_mean: 0.25         # l_3 = loc + LogNormal(ln(mean), std)
+  ue_l1_up_processing_time_std: 0.48
+  ue_l1_up_processing_time_loc: 0.48
+  max_bytes_per_dl_slot: 4100                 # Bi_DL
