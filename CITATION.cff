@@ -14,7 +14,7 @@ authors:
   - family-names: Hassanieh
     given-names: Haitham
 preferred-citation:
-  type: article
+  type: conference-paper
   title: "LatencyScope: A System-Level Mathematical Framework for 5G RAN Latency"
   authors:
     - family-names: Maghsoudnia
@@ -27,8 +27,12 @@ preferred-citation:
       given-names: Dan Mihai
     - family-names: Hassanieh
       given-names: Haitham
-  year: 2025
-  identifiers:
-    - type: other
-      value: "arXiv:2511.21277"
-  url: "https://arxiv.org/abs/2511.21277"
+  collection-title: "2nd New Ideas in Networked Systems (NINeS 2027)"
+  collection-type: proceedings
+  conference:
+    name: "NINeS 2027"
+  publisher:
+    name: "Schloss Dagstuhl - Leibniz-Zentrum für Informatik"
+  issn: "2190-6807"
+  year: 2027
+  notes: "To appear"

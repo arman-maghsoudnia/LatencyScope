@@ -214,14 +214,18 @@ Laboratory of Sensing and Networking Systems (SENS). Licensed under the
 
 ## Citation
 
-The paper has been accepted to NINeS 2027 (New Ideas in Networked Systems)
-and will appear in its proceedings. Until then, please cite the arXiv preprint:
+If you use LatencyScope, please cite our NINeS 2027 paper:
 
 ```bibtex
-@article{maghsoudnia2025latencyscope,
-  title   = {LatencyScope: A System-Level Mathematical Framework for 5G RAN Latency},
-  author  = {Maghsoudnia, Arman and Gong, Aoyu and Cannat{\`a}, Raphael and Dumitriu, Dan Mihai and Hassanieh, Haitham},
-  journal = {arXiv preprint arXiv:2511.21277},
-  year    = {2025}
+@InProceedings{maghsoudnia_et_al:OASIcs.NINeS.2027,
+  author    = {Maghsoudnia, Arman and Gong, Aoyu and Cannat{\`a}, Raphael and Dumitriu, Dan Mihai and Hassanieh, Haitham},
+  title     = {{LatencyScope: A System-Level Mathematical Framework for 5G RAN Latency}},
+  booktitle = {2nd New Ideas in Networked Systems (NINeS 2027)},
+  series    = {Open Access Series in Informatics (OASIcs)},
+  ISSN      = {2190-6807},
+  year      = {2027},
+  publisher = {Schloss Dagstuhl -- Leibniz-Zentrum f{\"u}r Informatik},
+  address   = {Dagstuhl, Germany},
+  note      = {To appear}
 }
 ```
