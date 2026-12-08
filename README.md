@@ -195,6 +195,18 @@ latencyscope fit configs/fit_ue_processing.yaml --measured measured.csv --plot f
 
 `measured.csv` has one column, `latency_ms`.
 
+## Traffic generation
+
+Most of the traffic in the paper's measurements was generated or replayed with
+[LateFrame](https://github.com/arman-maghsoudnia/LateFrame), the traffic
+generator and replayer described in §5 and Appendix B. LateFrame is a Linux UDP
+traffic generator that sends packets at precise inter-arrival times. It
+generates constant, Poisson and Gaussian traffic, and it replays captured
+traces, such as the Zoom and Dota 2 traffic, while keeping their packet timing
+and, where possible, their packet sizes. To compare LatencyScope with your own
+measurements, generate the traffic with LateFrame and describe the same arrival
+process in the `traffic` section of the configuration.
+
 ## Tests
 
 ```bash
