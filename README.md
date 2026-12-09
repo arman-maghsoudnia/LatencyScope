@@ -14,6 +14,9 @@ configuration analyzer described in the paper *LatencyScope: A System-Level
 Mathematical Framework for 5G RAN Latency*, accepted to NINeS 2027 (to
 appear). The preprint is on [arXiv](https://arxiv.org/abs/2511.21277).
 
+Project page: [sens.epfl.ch/research/latencyscope](https://sens.epfl.ch/research/latencyscope/),
+with a latency calculator you can try in your browser.
+
 ## Installation
 
 Python 3.9 or newer.
