@@ -176,9 +176,9 @@ of §4.1, and SR opportunities in UL slots.
   percentiles are estimated from `num_packets` packets.
 
 `configs/analyzer_min_latency.yaml` is the search space of Appendix C:
-32.7 billion configurations, 698,880 after the frame, timing and PUCCH
-checks, and 333,696 with an SR opportunity in an UL slot.
-`configs/analyzer_reliability_fr1.yaml` enumerates about 351 million
+32.7 billion configurations, 561,792 after the frame, timing, PUCCH and
+SR offset checks, and 267,632 with an SR opportunity in an UL slot.
+`configs/analyzer_reliability_fr1.yaml` enumerates about 282 million
 configurations and is meant for a cluster: with `backend: ray`, the analyzer
 runs on the Ray cluster the machine is connected to (`ray start`), and
 `latencyscope` must be installed on every node. When calling

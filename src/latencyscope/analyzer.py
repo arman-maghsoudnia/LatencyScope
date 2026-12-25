@@ -15,9 +15,10 @@ Phase 2  (``minimize`` only) parameters with a monotonic effect on latency
          the PDCCH length are set to their minimum, and a_1 to the smallest
          value that satisfies the constraints of Section 4.1.
 Phase 3  cross-parameter checks: valid TDD period for the numerology,
-         a_1 feasible, PUCCH within the slot, at least one SR opportunity in
-         an UL slot (set A not empty), and the optional restriction to
-         patterns with nof_dl_slots + 1 >= min_dl_share * dl_ul_tx_period.
+         a_1 feasible, PUCCH within the slot, SR offset smaller than the SR
+         period, at least one SR opportunity in an UL slot (set A not empty),
+         and the optional restriction to patterns with
+         nof_dl_slots + 1 >= min_dl_share * dl_ul_tx_period.
 
 Two modes:
   * ``minimize``: coarse pass with few packets, keep the best
@@ -135,6 +136,15 @@ def tdd_period_is_valid(T: int, S: float) -> bool:
     return 10 % period == 0 and period in STANDARD_TDD_PERIODS
 
 
+def sr_offset_is_valid(sr_offset: int, sr_period: int) -> bool:
+    """The SR offset lies within one SR period (periodicityAndOffset in TS 38.331).
+
+    An offset of SR_P or more gives the same SR slots as the offset modulo
+    SR_P, so it is the same configuration and must not be counted again.
+    """
+    return 0 <= sr_offset < sr_period
+
+
 @dataclass
 class PruneStats:
     phase3_frame: int = 0      # after frame, timing and PUCCH checks
@@ -175,6 +185,8 @@ def iter_configurations(fixed: Mapping, choices: Mapping[str, List], mode: str,
                         continue
                     for srp in g("sr_period"):
                         for sro in g("sr_offset"):
+                            if not sr_offset_is_valid(sro, srp):
+                                continue
                             n = n_tail * len(a1_ok)
                             if stats is not None:
                                 stats.phase3_frame += n

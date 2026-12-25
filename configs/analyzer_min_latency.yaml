@@ -10,7 +10,7 @@ analyzer:
   num_packets_coarse: 10     # packets per configuration in the coarse pass
   num_packets_fine: 1000     # packets per configuration in the fine pass
   top_fraction: 0.1          # share of configurations kept after the coarse pass
-  min_dl_share: 0.5          # search DL-heavy patterns only: nof_dl_slots + 1 >= 0.5 * dl_ul_tx_period
+  min_dl_share: 0.0          # 0 searches every TDD pattern. x > 0 keeps the patterns with nof_dl_slots + 1 >= x * dl_ul_tx_period
   traffic: {type: uniform, a: 100, b: 101, packet_size: 64}
   seed: 1
   backend: local             # local (all cores of this machine) | ray (a Ray cluster)

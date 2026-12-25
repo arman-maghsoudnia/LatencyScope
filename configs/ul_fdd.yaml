@@ -1,5 +1,5 @@
 # Uplink in FDD (Appendix E.7): every slot is both a DL and an UL slot.
-# Numerology 0, SR period 2 ms, K2 = 2, a_1 = 3.
+# Numerology 0, SR period 2 ms, K2 = 2, a_1 = 2.
 
 direction: uplink
 access: grant-based
@@ -21,7 +21,7 @@ parameters:
   pucch_nof_sym: 1
   pdcch_nof_sym: 1
   k2: 2
-  in_advance_submission: 3
+  in_advance_submission: 2
   ue_preparation_time_sr_mean: 1.464
   ue_preparation_time_sr_std: 0.175
   ue_l2_down_processing_time: 0.3

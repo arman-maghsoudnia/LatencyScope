@@ -1,7 +1,7 @@
 # Configuration analyzer: how many sub-6 GHz configurations meet each
 # latency-reliability target, for grant-based and grant-free access, with
 # 50 us radio latency, over the search space of Table 1 (Section 6G).
-# Every configuration that survives pruning is evaluated (about 351
+# Every configuration that survives pruning is evaluated (about 282
 # million), so this search is meant for a cluster:
 #
 #   ray start --head        # on the head node; then `ray start --address ...` on the workers
@@ -15,7 +15,7 @@ analyzer:
   num_packets: 1000
   reliability: [50, 90, 99.99]         # percent
   latency_targets_ms: [0.5, 1, 2]
-  min_dl_share: 0.5                    # search DL-heavy patterns only: nof_dl_slots + 1 >= 0.5 * dl_ul_tx_period
+  min_dl_share: 0.0                    # 0 searches every TDD pattern. x > 0 keeps the patterns with nof_dl_slots + 1 >= x * dl_ul_tx_period
   traffic: {type: uniform, a: 100, b: 101, packet_size: 64}
   seed: 1
   backend: ray
