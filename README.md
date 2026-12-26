@@ -70,7 +70,7 @@ latency = result["total"]                        # ms, one value per packet
 | Nondeterministic inputs (UE and gNB processing times, arrivals) | §4.2 | `random_variables`, `arrivals` |
 | Learned input distributions (Wasserstein fit) | §4.2 | `fit` |
 | Configuration analyzer | §4.3 | `analyzer` |
-| SR opportunities, set A in closed form (Lemma 1) | §4.1, App. A | `frame.sr_opportunities_closed_form` |
+| SR opportunities, set A in closed form (Proposition 1) | §4.1, App. A | `frame.sr_opportunities_closed_form` |
 | Wired delay outside the RAN (commercial networks) | §5 | `wired_delay_mean`, `wired_delay_std` |
 
 ## Configuration files
@@ -218,7 +218,7 @@ pytest
 ```
 
 The tests check the vectorized models against slot-by-slot implementations
-of the paper's pseudocode, Lemma 1 against enumeration, the analyzer's
+of the paper's pseudocode, Proposition 1 against enumeration, the analyzer's
 pruning against brute force, and the example configurations end to end.
 
 ## License

@@ -23,14 +23,14 @@ def sr_opportunities(T: int, d: int, sr_offset: int, sr_period: int) -> List[int
     """Set A of Section 4.1.
 
     Returns the k in {1, ..., T} for which slot SR_O + k * SR_P falls in an UL
-    slot {d+1, ..., T-1} of the TDD period. Lemma 1 gives this set in closed
+    slot {d+1, ..., T-1} of the TDD period. Proposition 1 gives this set in closed
     form; it is enumerated here because T is small.
     """
     return [k for k in range(1, T + 1) if (sr_offset + k * sr_period) % T > d]
 
 
 def sr_opportunities_closed_form(T: int, d: int, sr_offset: int, sr_period: int) -> List[int]:
-    """Set A in closed form (Lemma 1), using Euler's theorem.
+    """Set A in closed form (Proposition 1), using Euler's theorem.
 
     With n = gcd(SR_P, T) and m = T / n, the SR lands in UL slot
     y = SR_O + n * j for every integer j in [L, U], where

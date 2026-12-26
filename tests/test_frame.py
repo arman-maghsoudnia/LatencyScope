@@ -8,7 +8,7 @@ from latencyscope.frame import next_sr_slot, sr_opportunities, sr_opportunities_
 from latencyscope.params import Params
 
 
-def test_lemma1_closed_form_matches_enumeration():
+def test_proposition1_closed_form_matches_enumeration():
     for T in range(2, 41):
         for d in range(T):
             for sr_period in (1, 2, 4, 5, 8, 10, 16, 20, 40, 80):
@@ -17,7 +17,7 @@ def test_lemma1_closed_form_matches_enumeration():
                         sr_opportunities(T, d, sr_offset, sr_period)
 
 
-def test_lemma1_single_element_case():
+def test_proposition1_single_element_case():
     # L == U: exactly one UL slot, so set A is not empty
     assert sr_opportunities_closed_form(2, 0, 0, 1) == [1]
 
