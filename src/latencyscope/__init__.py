@@ -8,4 +8,4 @@ from .model import compute_contention_latency, compute_downlink_latency, compute
 from .params import Params
 
 __all__ = ["Params", "compute_uplink_latency", "compute_downlink_latency", "compute_contention_latency"]
-__version__ = "1.0.0"
+__version__ = "1.0.1"
